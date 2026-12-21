@@ -11,8 +11,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Incidencia extends Model
 {
     public const TIPO_DANIO = 'danio';
+
     public const TIPO_EXTRAVIO = 'extravio';
+
     public const TIPO_RETRASO = 'retraso';
+
     public const TIPO_DIRECCION_INCORRECTA = 'direccion_incorrecta';
 
     /** @var list<string> */
@@ -24,7 +27,9 @@ class Incidencia extends Model
     ];
 
     public const ESTADO_ABIERTA = 'abierta';
+
     public const ESTADO_EN_REVISION = 'en_revision';
+
     public const ESTADO_RESUELTA = 'resuelta';
 
     /** @var list<string> */

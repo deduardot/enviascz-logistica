@@ -56,7 +56,7 @@ class DatabaseSeeder extends Seeder
 
         $destinos = [];
         foreach ($destinosData as $item) {
-            $clave = $item['departamento'] . ' - ' . $item['localidad'];
+            $clave = $item['departamento'].' - '.$item['localidad'];
             $destinos[$clave] = Destino::create($item);
         }
 

@@ -19,7 +19,7 @@ class QrBancoSdk
 
         return [
             'status' => $aprobado ? 'APPROVED' : 'REJECTED',
-            'transaction_id' => $aprobado ? 'QR-BNB-' . strtoupper(bin2hex(random_bytes(5))) : '',
+            'transaction_id' => $aprobado ? 'QR-BNB-'.strtoupper(bin2hex(random_bytes(5))) : '',
             'amount_cents' => $montoCentavos,
             'glosa' => $glosa,
             'bank' => 'Banco Nacional de Bolivia QR',

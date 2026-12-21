@@ -12,10 +12,15 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Envio extends Model
 {
     public const ESTADO_REGISTRADO = 'registrado';
+
     public const ESTADO_EN_ALMACEN = 'en_almacen';
+
     public const ESTADO_EN_TRANSITO = 'en_transito';
+
     public const ESTADO_EN_AGENCIA = 'en_agencia';
+
     public const ESTADO_ENTREGADO = 'entregado';
+
     public const ESTADO_DEVUELTO = 'devuelto';
 
     /** @var list<string> */
@@ -29,8 +34,11 @@ class Envio extends Model
     ];
 
     public const TARIFA_ESTANDAR = 'estandar';
+
     public const TARIFA_EXPRESS = 'express';
+
     public const TARIFA_FRAGIL = 'fragil';
+
     public const TARIFA_CONTRAENTREGA = 'contraentrega';
 
     /** @var list<string> */
@@ -42,7 +50,9 @@ class Envio extends Model
     ];
 
     public const PAGO_EFECTIVO = 'efectivo';
+
     public const PAGO_QR_BANCO = 'qr_banco';
+
     public const PAGO_BILLETERA_MOVIL = 'billetera_movil';
 
     /** @var list<string> */

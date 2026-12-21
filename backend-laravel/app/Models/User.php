@@ -16,6 +16,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     public const ROL_ADMIN = 'admin';
+
     public const ROL_OPERADOR = 'operador';
 
     /** @var list<string> */

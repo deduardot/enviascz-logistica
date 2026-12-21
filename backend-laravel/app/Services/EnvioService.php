@@ -242,7 +242,7 @@ class EnvioService
         );
 
         $ultimoCodigo = Envio::query()
-            ->where('codigo_guia', 'like', $prefijo . '%')
+            ->where('codigo_guia', 'like', $prefijo.'%')
             ->lockForUpdate()
             ->orderByDesc('codigo_guia')
             ->value('codigo_guia');

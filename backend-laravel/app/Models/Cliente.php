@@ -11,7 +11,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Cliente extends Model
 {
     public const TIPO_PARTICULAR = 'particular';
+
     public const TIPO_EMPRESA = 'empresa';
+
     public const TIPO_EMPRENDIMIENTO = 'emprendimiento';
 
     /** @var list<string> */

@@ -20,7 +20,7 @@ class PagoEfectivo implements PasarelaPago
 
         return [
             'exitoso' => $exitoso,
-            'referencia' => $exitoso ? 'EFE-' . strtoupper(bin2hex(random_bytes(4))) : '',
+            'referencia' => $exitoso ? 'EFE-'.strtoupper(bin2hex(random_bytes(4))) : '',
             'proveedor' => 'Caja Efectivo EnviaSCZ',
         ];
     }

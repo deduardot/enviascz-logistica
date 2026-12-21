@@ -19,7 +19,7 @@ class BilleteraMovilSdk
 
         return [
             'ok' => $exitoso,
-            'codigo_operacion' => $exitoso ? 'BM-' . strtoupper(bin2hex(random_bytes(5))) : '',
+            'codigo_operacion' => $exitoso ? 'BM-'.strtoupper(bin2hex(random_bytes(5))) : '',
             'monto_bs' => round($totalBolivianos, 2),
             'detalle' => $descripcion,
             'plataforma' => 'Billetera Móvil Bolivia',
