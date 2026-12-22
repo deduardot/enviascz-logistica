@@ -44,7 +44,7 @@ export function construirUrlRastreo(codigoGuia, origin) {
   const baseLimpia = String(base).replace(/\/+$/, '')
   const codigoLimpio = encodeURIComponent(String(codigoGuia ?? '').trim().toUpperCase())
 
-  return `${baseLimpia}/rastrear/${codigoLimpio}`
+  return `${baseLimpia}/rastrear?guia=${codigoLimpio}`
 }
 
 export function construirEnlaceWhatsapp({

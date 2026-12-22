@@ -36,6 +36,19 @@
     display: none !important;
   }
 
+  body:has(.guia-imprimible) > #root {
+    display: none !important;
+  }
+
+  .guia-modal-portal {
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+  }
+
   .guia-imprimible {
     display: block !important;
     width: 100% !important;
