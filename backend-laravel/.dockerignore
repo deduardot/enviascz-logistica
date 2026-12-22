@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules
+vendor
+.git
+.gitignore
+storage/logs/*.log
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+.phpunit.result.cache
+npm-debug.log
