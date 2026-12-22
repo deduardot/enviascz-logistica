@@ -43,11 +43,14 @@ export default function RastreoPublicoPage() {
 
   const [codigoInput, setCodigoInput] = useState(codigoEnUrl)
   const [modalGuiaAbierto, setModalGuiaAbierto] = useState(false)
+  const [loading, setLoading] = useState(() => Boolean(codigoEnUrl))
+  const [intentoConsulta, setIntentoConsulta] = useState(0)
   const [estadoConsulta, setEstadoConsulta] = useState({
     codigoResuelto: '',
     envio: null,
     error: '',
     esLimiteTasa: false,
+    esErrorConexion: false,
   })
 
   useEffect(() => {
@@ -63,9 +66,9 @@ export default function RastreoPublicoPage() {
 
     let activo = true
 
-    api
-      .get(`/rastreo/${encodeURIComponent(codigoEnUrl)}`)
-      .then((response) => {
+    const consultarEnvio = async () => {
+      try {
+        const response = await api.get(`/rastreo/${encodeURIComponent(codigoEnUrl)}`)
         if (!activo) {
           return
         }
@@ -74,16 +77,20 @@ export default function RastreoPublicoPage() {
           envio: response.data?.data ?? null,
           error: '',
           esLimiteTasa: false,
+          esErrorConexion: false,
         })
-      })
-      .catch((error) => {
+      } catch (error) {
         if (!activo) {
           return
         }
+        const sinRespuestaServidor = !error.response || error.code === 'ECONNABORTED'
         const status = error.response?.status
         let mensaje = 'No pudimos consultar el envío en este momento. Intenta nuevamente.'
 
-        if (status === 404) {
+        if (sinRespuestaServidor) {
+          mensaje =
+            'No se pudo conectar con el servidor de rastreo. Intente nuevamente en unos momentos.'
+        } else if (status === 404) {
           mensaje = `No encontramos ninguna encomienda con el código «${codigoEnUrl}». Verifica el formato (ejemplo: ENV-2026-0001).`
         } else if (status === 429) {
           mensaje =
@@ -96,20 +103,34 @@ export default function RastreoPublicoPage() {
           envio: null,
           error: mensaje,
           esLimiteTasa: status === 429,
+          esErrorConexion: sinRespuestaServidor,
         })
-      })
+      } finally {
+        if (activo) {
+          setLoading(false)
+        }
+      }
+    }
+
+    consultarEnvio()
 
     return () => {
       activo = false
     }
-  }, [codigoEnUrl])
+  }, [codigoEnUrl, intentoConsulta])
 
-  const cargando = Boolean(codigoEnUrl) && estadoConsulta.codigoResuelto !== codigoEnUrl
-  const envio = codigoEnUrl && estadoConsulta.codigoResuelto === codigoEnUrl ? estadoConsulta.envio : null
+  const cargando =
+    Boolean(codigoEnUrl) && (loading || estadoConsulta.codigoResuelto !== codigoEnUrl)
+  const envio =
+    codigoEnUrl && estadoConsulta.codigoResuelto === codigoEnUrl ? estadoConsulta.envio : null
   const errorConsulta =
     codigoEnUrl && estadoConsulta.codigoResuelto === codigoEnUrl ? estadoConsulta.error : ''
   const esLimiteTasa =
     codigoEnUrl && estadoConsulta.codigoResuelto === codigoEnUrl ? estadoConsulta.esLimiteTasa : false
+  const esErrorConexion =
+    codigoEnUrl && estadoConsulta.codigoResuelto === codigoEnUrl
+      ? estadoConsulta.esErrorConexion
+      : false
 
   const manejarBuscar = (evento) => {
     evento.preventDefault()
@@ -121,22 +142,32 @@ export default function RastreoPublicoPage() {
     }
 
     setCodigoInput(codigoLimpio)
-
-    if (codigoLimpio === codigoEnUrl) {
-      setEstadoConsulta((prev) => ({ ...prev, codigoResuelto: '' }))
-    }
-
-    setSearchParams({ guia: codigoLimpio })
-  }
-
-  const manejarLimpiar = () => {
-    setCodigoInput('')
-    setModalGuiaAbierto(false)
+    setLoading(true)
     setEstadoConsulta({
       codigoResuelto: '',
       envio: null,
       error: '',
       esLimiteTasa: false,
+      esErrorConexion: false,
+    })
+
+    if (codigoLimpio === codigoEnUrl) {
+      setIntentoConsulta((prev) => prev + 1)
+    } else {
+      setSearchParams({ guia: codigoLimpio })
+    }
+  }
+
+  const manejarLimpiar = () => {
+    setCodigoInput('')
+    setModalGuiaAbierto(false)
+    setLoading(false)
+    setEstadoConsulta({
+      codigoResuelto: '',
+      envio: null,
+      error: '',
+      esLimiteTasa: false,
+      esErrorConexion: false,
     })
     setSearchParams({})
     inputGuiaRef.current?.focus()
@@ -290,7 +321,11 @@ export default function RastreoPublicoPage() {
               )}
               <div className="min-w-0 flex-1">
                 <h2 className="text-base font-bold">
-                  {esLimiteTasa ? 'Límite de consultas alcanzado' : 'No encontramos esa guía'}
+                  {esLimiteTasa
+                    ? 'Límite de consultas alcanzado'
+                    : esErrorConexion
+                      ? 'Error de conexión con el servidor'
+                      : 'No encontramos esa guía'}
                 </h2>
                 <p className="mt-1 text-sm leading-relaxed">{errorConsulta}</p>
               </div>

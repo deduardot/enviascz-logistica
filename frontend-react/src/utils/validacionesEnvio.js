@@ -153,6 +153,9 @@ export function validarEnvio(datos = {}) {
   return errores
 }
 
+const MENSAJE_SIN_COMUNICACION_SERVIDOR =
+  'Sin comunicación con el servidor del sistema. Verifique que el servicio esté activo e intente nuevamente.'
+
 export function extraerErroresApi(error) {
   const respuesta = error?.response?.data
   const erroresCampos = {}
@@ -163,11 +166,16 @@ export function extraerErroresApi(error) {
     }
   }
 
+  const esErrorRed = !error?.response || error?.code === 'ECONNABORTED' || Boolean(error?.esErrorRed)
   const mensajeGeneral =
     respuesta?.message ||
     (Object.keys(erroresCampos).length > 0
       ? 'Revise los campos resaltados e intente nuevamente.'
-      : 'No se pudo completar la operación. Verifique su conexión e intente nuevamente.')
+      : esErrorRed
+        ? error?.esErrorRed && error?.message
+          ? error.message
+          : MENSAJE_SIN_COMUNICACION_SERVIDOR
+        : 'No se pudo completar la operación. Intente nuevamente.')
 
   return {
     errores: erroresCampos,

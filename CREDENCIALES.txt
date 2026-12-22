@@ -1,0 +1,4 @@
+CREDENCIALES
+Rol,Correo electrónico,Contraseña,Permisos a verificar
+Administrador,admin@enviascz.bo,Admin1234!,"Acceso total, CRUD de destinos y resolución de incidencias."
+Operador,operador@enviascz.bo,Operador1234!,"Envíos, clientes y reporte de incidencias (sin botones de crear/borrar destinos ni resolver incidencias)."
