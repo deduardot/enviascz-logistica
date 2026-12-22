@@ -8,9 +8,8 @@ import { ThemeProvider } from './context/ThemeContext'
 
 const LoginPage = lazy(() => import('./pages/LoginPage'))
 const RastreoPublicoPage = lazy(() => import('./pages/RastreoPublicoPage'))
-const DashboardPage = lazy(() => import('./pages/DashboardPage'))
 const EnviosPage = lazy(() => import('./pages/EnviosPage'))
-const EnvioDetallePage = lazy(() => import('./pages/EnvioDetallePage'))
+const EnvioFormPage = lazy(() => import('./pages/EnvioFormPage'))
 const ClientesPage = lazy(() => import('./pages/ClientesPage'))
 const DestinosPage = lazy(() => import('./pages/DestinosPage'))
 const IncidenciasPage = lazy(() => import('./pages/IncidenciasPage'))
@@ -43,22 +42,19 @@ export default function App() {
               {/* Rutas autenticadas */}
               <Route element={<ProtectedRoute />}>
                 <Route element={<Layout />}>
-                  <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/envios" element={<EnviosPage />} />
-                  <Route path="/envios/:id" element={<EnvioDetallePage />} />
+                  <Route path="/envios/nuevo" element={<EnvioFormPage />} />
+                  <Route path="/envios/:id/editar" element={<EnvioFormPage />} />
                   <Route path="/clientes" element={<ClientesPage />} />
+                  <Route path="/destinos" element={<DestinosPage />} />
                   <Route path="/incidencias" element={<IncidenciasPage />} />
-
-                  {/* Ruta exclusiva de administrador */}
-                  <Route element={<ProtectedRoute soloAdmin />}>
-                    <Route path="/destinos" element={<DestinosPage />} />
-                  </Route>
+                  <Route path="/dashboard" element={<Navigate to="/envios" replace />} />
                 </Route>
               </Route>
 
               {/* Redirección por defecto */}
-              <Route path="/" element={<Navigate to="/dashboard" replace />} />
-              <Route path="*" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/" element={<Navigate to="/envios" replace />} />
+              <Route path="*" element={<Navigate to="/envios" replace />} />
             </Routes>
           </Suspense>
         </BrowserRouter>

@@ -1,6 +1,5 @@
 import {
   AlertTriangle,
-  LayoutDashboard,
   LogOut,
   MapPin,
   Package,
@@ -13,8 +12,7 @@ import { useAuth } from '../context/AuthContext'
 import ThemeToggle from './ThemeToggle'
 
 const ENLACES_NAVEGACION = [
-  { to: '/dashboard', etiqueta: 'Inicio', etiquetaCompleta: 'Dashboard', icono: LayoutDashboard, soloAdmin: false },
-  { to: '/envios', etiqueta: 'Envíos', etiquetaCompleta: 'Envíos', icono: Package, soloAdmin: false },
+  { to: '/envios', etiqueta: 'Envíos', etiquetaCompleta: 'Envíos y Panel', icono: Package, soloAdmin: false },
   { to: '/clientes', etiqueta: 'Clientes', etiquetaCompleta: 'Clientes', icono: Users, soloAdmin: false },
   { to: '/incidencias', etiqueta: 'Alertas', etiquetaCompleta: 'Incidencias', icono: AlertTriangle, soloAdmin: false },
   { to: '/destinos', etiqueta: 'Destinos', etiquetaCompleta: 'Destinos y Tarifas', icono: MapPin, soloAdmin: true },
@@ -120,7 +118,7 @@ export default function Layout() {
         <div className="flex min-w-0 flex-1 flex-col">
           {/* Cabecera móvil */}
           <header className="no-print sticky top-0 z-30 flex h-14 items-center justify-between border-b border-slate-200 bg-white/95 px-3 backdrop-blur md:hidden dark:border-slate-800 dark:bg-slate-900/95">
-            <Link to="/dashboard" className="flex min-w-0 items-center gap-2">
+            <Link to="/envios" className="flex min-w-0 items-center gap-2">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sky-600 text-white">
                 <Package className="h-4 w-4" aria-hidden="true" />
               </div>
